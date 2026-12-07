@@ -241,7 +241,7 @@
   </div>
 </header>
 
-<main id="content" class="mx-auto max-w-[760px] px-7 py-14 pb-20">
+<main id="content" @class(['mx-auto px-7 py-14 pb-20', 'max-w-[1180px]' => $page->getRouteKey() === 'versions', 'max-w-[760px]' => $page->getRouteKey() !== 'versions'])>
   <article id="page-body">{!! $body !!}</article>
 </main>
 
