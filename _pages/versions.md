@@ -4,87 +4,90 @@ description: Release dates and timelines for security and bug fixes for all vers
 navigation.hidden: true
 ---
 
-# HydePHP Versions
-
-Release dates and timelines for security and bug fixes for all versions of HydePHP.
-
 <style>
 .status-badge {
     display: inline-block;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.3rem;
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
     text-transform: uppercase;
+    color: #fff;
 }
-.status-all {
-    background-color: #10B981;
-    color: white;
+.status-all { background-color: #059669; }
+.status-sec { background-color: #d97706; }
+.status-eol { background-color: #dc2626; }
+.status-fut { background-color: #4f46e5; }
+.versions-legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem 1.5rem;
+    margin: 0 0 2rem;
 }
-.status-sec {
-    background-color: #F59E0B;
-    color: white;
+@media (min-width: 640px) {
+    .versions-legend { grid-template-columns: 1fr 1fr; }
 }
-.status-eol {
-    background-color: #EF4444;
-    color: white;
+.versions-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
 }
-.status-fut {
-    background-color: #6366F1;
-    color: white;
-}
-table {
+.versions-table-wrap { overflow-x: auto; margin-bottom: 2.5rem; }
+.versions-table-wrap table {
     width: 100%;
+    min-width: 46rem;
     border-collapse: collapse;
-    margin-bottom: 2rem;
+    margin: 0;
+    font-size: 0.925rem;
 }
-th {
-    background-color: #f3f4f6;
+.versions-table-wrap th {
+    background: transparent;
     text-align: left;
-    padding: 0.75rem 1rem;
-    font-size: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: #d6c4a8;
+    border-bottom: 1px solid rgba(214, 196, 168, 0.35);
+    white-space: nowrap;
 }
-td {
-    padding: 1rem;
-    border-bottom: 1px solid #e5e7eb;
+.versions-table-wrap td {
+    padding: 0.9rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: middle;
 }
-td:first-child, th:first-child {
-    padding-left: 0.75rem;
-}
-td:last-child, th:last-child {
-    padding-right: 0.75rem;
-}
-.version-bold {
-    font-weight: 700;
-}
+.versions-table-wrap tbody tr:last-child td { border-bottom: 0; }
+.version-bold { font-weight: 700; }
 </style>
 
 ## Status
 
-<div class="flex flex-wrap gap-4 mb-6">
-    <div class="flex items-center">
-        <span class="status-badge status-all mr-2">ALL</span>
+<div class="versions-legend">
+    <div class="versions-legend-item">
+        <span class="status-badge status-all">ALL</span>
         <span>Bug & security fixes</span>
     </div>
-    <div class="flex items-center">
-        <span class="status-badge status-sec mr-2">SEC</span>
+    <div class="versions-legend-item">
+        <span class="status-badge status-sec">SEC</span>
         <span>Security fixes only</span>
     </div>
-    <div class="flex items-center">
-        <span class="status-badge status-eol mr-2">EOL</span>
+    <div class="versions-legend-item">
+        <span class="status-badge status-eol">EOL</span>
         <span>End of Life</span>
     </div>
-    <div class="flex items-center">
-        <span class="status-badge status-fut mr-2">FUT</span>
+    <div class="versions-legend-item">
+        <span class="status-badge status-fut">FUT</span>
         <span>Future release</span>
     </div>
 </div>
 
 ## Currently supported versions
 
-<div class="overflow-x-auto">
+<div class="versions-table-wrap">
   <table>
     <thead>
       <tr>
@@ -131,7 +134,7 @@ td:last-child, th:last-child {
 
 ## Framework Dependencies
 
-<div class="overflow-x-auto">
+<div class="versions-table-wrap">
   <table>
     <thead>
       <tr>
@@ -166,7 +169,7 @@ td:last-child, th:last-child {
 
 ## Hyde Package Matrix
 
-<div class="overflow-x-auto">
+<div class="versions-table-wrap">
   <table>
     <thead>
       <tr>
