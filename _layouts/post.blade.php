@@ -2,6 +2,7 @@
     use App\Enums\PostCategory;
     use App\Repositories\BlogArchiveRepository;
     use App\Support\GuestLinkPolicy;
+    use Hyde\Facades\Meta;
     use Hyde\Foundation\Facades\Routes;
     use Hyde\Support\ReadingTime;
 
@@ -27,6 +28,13 @@
     // Republished guest posts credit the publication they first appeared in, which is usually the
     // author's own site. Only guest posts carry the field, so staff posts never gain the line.
     $canonicalUrl = $isGuestPost ? $page->matter('canonical_guest_post_url') : null;
+
+    // Republished content belongs to the site that published it first, so search engines are
+    // pointed there rather than at our copy. Both elements key on their rel, so adding this one
+    // replaces the self-referential canonical the framework generated from the site URL.
+    if ($canonicalUrl) {
+        $page->metadata()->add(Meta::link('canonical', $canonicalUrl));
+    }
 
     // The submission guide lives among the guest posts themselves, so the byline marking can link
     // to it. Like every other byline part, it drops out rather than failing when the page is gone.
