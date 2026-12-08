@@ -183,7 +183,7 @@
     <div class="reveal mx-auto max-w-[1000px] px-7 pt-12">
       <a class="group relative block overflow-hidden rounded-2xl border border-[rgba(164,156,186,.16)] bg-[#1c1827] p-[52px] no-underline transition duration-500 ease-out hover:-translate-y-1 hover:border-[#5e50b8] hover:shadow-[0_34px_70px_-38px_rgba(94,80,184,.7)] motion-reduce:transform-none motion-reduce:transition-none max-[860px]:px-7 max-[860px]:pb-11 max-[860px]:pt-9" style="background: radial-gradient(700px 340px at 85% -20%, rgba(141,123,245,.16), transparent 65%), radial-gradient(500px 300px at 0% 110%, rgba(214,162,74,.08), transparent 60%), #1c1827;" href="{{ $featured['route'] }}">
         <p class="flex items-center gap-3 font-['JetBrains_Mono'] text-[.68rem] uppercase tracking-[.22em] text-[#d6a24a]">
-          Latest dispatch
+          {{ $featured['guest'] ? 'Guest dispatch' : 'Latest dispatch' }}
           <span aria-hidden="true" class="h-px w-11 origin-left bg-gradient-to-r from-[#d6a24a] to-transparent transition-transform duration-500 ease-out group-hover:scale-x-[1.6] motion-reduce:transition-none motion-reduce:group-hover:scale-x-100"></span>
         </p>
         <h2 class="mt-[18px] max-w-[20ch] [font-family:'Playfair_Display',serif] opacity-90 text-[clamp(1.8rem,3.8vw,2.7rem)] font-[440] leading-[1.1] tracking-[-.012em]">{{ $featured['title'] }}</h2>
