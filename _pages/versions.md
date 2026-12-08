@@ -53,6 +53,20 @@ navigation.hidden: true
 #page-body .versions-table-wrap th:last-child,
 #page-body .versions-table-wrap td:last-child { padding-right: 0; border-right: 0; }
 .version-bold { font-weight: 700; }
+#page-body .versions-table-wrap .version-status-row td {
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+    border-right: 0;
+    font-size: 0.8rem;
+}
+.version-status-label {
+    margin-right: 0.5rem;
+    color: var(--gold);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
 </style>
 
 ## Status
@@ -88,7 +102,6 @@ navigation.hidden: true
         <th>Security Fixes Until</th>
         <th>PHP Versions</th>
         <th>JS Framework</th>
-        <th>Status</th>
       </tr>
     </thead>
     <tbody>
@@ -99,7 +112,9 @@ navigation.hidden: true
         <td>TBD</td>
         <td>8.3, 8.4, 8.5</td>
         <td>Tailwind 4, Alpine.js 3</td>
-        <td><span class="status-badge status-fut">FUT</span></td>
+      </tr>
+      <tr class="version-status-row">
+        <td colspan="6"><span class="version-status-label">Status</span><span class="status-badge status-fut">FUT</span></td>
       </tr>
       <tr>
         <td class="version-bold">2.x</td>
@@ -108,7 +123,9 @@ navigation.hidden: true
         <td>TBD</td>
         <td>8.2, 8.3, 8.4</td>
         <td>Tailwind 4, Alpine.js 3</td>
-        <td><span class="status-badge status-all">ALL</span></td>
+      </tr>
+      <tr class="version-status-row">
+        <td colspan="6"><span class="version-status-label">Status</span><span class="status-badge status-all">ALL</span></td>
       </tr>
       <tr>
         <td class="version-bold">1.x (LTS)</td>
@@ -117,7 +134,9 @@ navigation.hidden: true
         <td>TBD</td>
         <td>8.1, 8.2</td>
         <td>Tailwind 3, Alpine.js 3</td>
-        <td><span class="status-badge status-all">ALL</span></td>
+      </tr>
+      <tr class="version-status-row">
+        <td colspan="6"><span class="version-status-label">Status</span><span class="status-badge status-all">ALL</span></td>
       </tr>
     </tbody>
   </table>
