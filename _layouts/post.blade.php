@@ -40,6 +40,9 @@
     // to it. Like every other byline part, it drops out rather than failing when the page is gone.
     $guestPostsRoute = Routes::get('posts/guest-posts/index');
 
+    // The full terms these posts are published under, which is what the notice below stands on.
+    $legalRoute = Routes::get('legal');
+
     $blog = Routes::get('posts');
     $categoryUrl = $category
         ? ($blog ?? Hyde::relativeLink('posts')).'?'.http_build_query(['category' => $category->value])
@@ -549,6 +552,24 @@
   <article id="post-body" itemprop="articleBody" aria-label="Article">{!! $articleHtml !!}</article>
 
   <div class="mt-16 text-center text-[1.1rem] tracking-[.5em] text-[#d6a24a]" aria-hidden="true">🎩</div>
+
+  @if ($isGuestPost)
+    {{-- Readers should not have to infer whose opinions these are. The notice borrows the gold
+         accent and italic label of the article's own callouts, since that is how this layout
+         already says "this is the publication speaking, not the prose". --}}
+    <aside class="mt-14 rounded-r-[10px] border-l-[3px] border-[#d6a24a] px-6 py-5 text-[.92rem] leading-[1.65] text-[#a49cba]" style="background: linear-gradient(90deg, rgba(214,162,74,.075), rgba(214,162,74,.02) 60%, transparent), #1c1827;" aria-label="About this post">
+      <p class="font-playfair text-[1.02rem] font-semibold italic text-[#d6a24a]">About this post</p>
+      <p class="mt-2">This post was written by a guest author from the community, not by the HydePHP team. The views and opinions in it are the author's own, and the author keeps the copyright to their work and remains responsible for it.</p>
+      <p class="mt-2.5">
+        Want to write one of your own?
+        @if ($guestPostsRoute)
+          Read the <a class="text-[#8d7bf5] underline decoration-[#5e50b8] underline-offset-[5px] transition-colors hover:text-white" href="{{ $guestPostsRoute }}">guest post guide</a>@if ($legalRoute), or the <a class="text-[#8d7bf5] underline decoration-[#5e50b8] underline-offset-[5px] transition-colors hover:text-white" href="{{ $legalRoute }}">terms these posts are published under</a>@endif.
+        @elseif ($legalRoute)
+          Read the <a class="text-[#8d7bf5] underline decoration-[#5e50b8] underline-offset-[5px] transition-colors hover:text-white" href="{{ $legalRoute }}">terms these posts are published under</a>.
+        @endif
+      </p>
+    </aside>
+  @endif
 
   @if ($author)
     <div class="mt-14 flex flex-col items-start gap-5 rounded-[14px] border border-[rgba(164,156,186,.16)] bg-[#1c1827] px-7 py-[26px] sm:flex-row">
