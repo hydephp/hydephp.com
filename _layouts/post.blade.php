@@ -24,6 +24,14 @@
     // Optional, author-written note on how AI was used. Shown under the byline when present.
     $aiDisclosure = $page->matter('ai_disclosure');
 
+    // Republished guest posts credit the publication they first appeared in, which is usually the
+    // author's own site. Only guest posts carry the field, so staff posts never gain the line.
+    $canonicalUrl = $isGuestPost ? $page->matter('canonical_guest_post_url') : null;
+
+    // The submission guide lives among the guest posts themselves, so the byline marking can link
+    // to it. Like every other byline part, it drops out rather than failing when the page is gone.
+    $guestPostsRoute = Routes::get('posts/guest-posts/index');
+
     $blog = Routes::get('posts');
     $categoryUrl = $category
         ? ($blog ?? Hyde::relativeLink('posts')).'?'.http_build_query(['category' => $category->value])
@@ -428,6 +436,16 @@
       @if ($category)
         <b class="font-normal text-[#d6a24a]">/</b><a class="text-[#a49cba] no-underline hover:text-white" href="{{ $categoryUrl }}">{{ $category->label() }}</a>
       @endif
+      @if ($isGuestPost)
+        {{-- The archive marks these entries "Guest" in the same mono small caps, so the breadcrumb
+             reuses that wording rather than inventing a second name for the same thing. --}}
+        <b class="font-normal text-[#d6a24a]">/</b>
+        @if ($guestPostsRoute)
+          <a class="text-[#a49cba] no-underline hover:text-white" href="{{ $guestPostsRoute }}" title="Written by a community contributor">Guest post</a>
+        @else
+          <span title="Written by a community contributor">Guest post</span>
+        @endif
+      @endif
     </p>
 
     <h1 class="font-playfair mx-auto mt-5 max-w-[19ch] text-[clamp(2.2rem,5.2vw,3.7rem)] font-[420] leading-[1.07] tracking-[-.014em]">{{ $page->title }}</h1>
@@ -458,8 +476,15 @@
       <span>{{ $minutes }} min read</span>
     </div>
 
-    @if ($aiDisclosure)
-      <p class="mx-auto mt-5 max-w-[54ch] font-mono text-[.72rem] leading-[1.6] text-[#6f6786]">{{ $aiDisclosure }}</p>
+    @if ($canonicalUrl || $aiDisclosure)
+      <div class="mx-auto mt-5 max-w-[54ch] space-y-2 font-mono text-[.72rem] leading-[1.6] text-[#6f6786]">
+        @if ($canonicalUrl)
+          <p>Originally published at <a class="text-[#a49cba] underline decoration-[#5e50b8] underline-offset-[5px] transition-colors hover:text-white" href="{{ $canonicalUrl }}" rel="{{ $guestRel('noopener') }}">{{ parse_url($canonicalUrl, PHP_URL_HOST) ?? $canonicalUrl }}</a></p>
+        @endif
+        @if ($aiDisclosure)
+          <p>{{ $aiDisclosure }}</p>
+        @endif
+      </div>
     @endif
 
     <div class="mx-auto mt-11 h-px max-w-[220px] bg-gradient-to-r from-transparent via-[#d6a24a] to-transparent"></div>
