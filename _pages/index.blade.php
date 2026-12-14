@@ -34,6 +34,7 @@ $structuredData = [
 
 <head>
   @include('hyde::layouts.head')
+  <link rel="stylesheet" href="{{ Asset::get('homepage.css') }}">
   <link rel="preload" href="{{ Asset::get('fonts/instrument-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ Asset::get('fonts/playfair-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ Asset::get('fonts/playfair-display-latin-wght-italic.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -54,17 +55,18 @@ $structuredData = [
   <x-navigation />
 
   <header class="relative isolate overflow-hidden" id="hero">
-    <img class="pointer-events-none absolute -inset-x-[5%] -inset-y-[12%] h-full w-full max-w-none object-cover object-center will-change-[transform,filter,opacity]" id="heroBackground" src="{{ Asset::get('hero-background.webp') }}" alt="" width="1916" height="821" fetchpriority="high" decoding="async" aria-hidden="true">
+    <img class="pointer-events-none absolute h-full w-full max-w-none object-cover object-center will-change-[transform,filter,opacity]" id="heroBackground" src="{{ Asset::get('hero-background.webp') }}" alt="" width="1916" height="821" fetchpriority="high" decoding="async" aria-hidden="true">
     <div class="pointer-events-none absolute inset-0 will-change-[transform,opacity]" id="heroSmoke" style="background: radial-gradient(ellipse at 20% 100%, rgba(105, 96, 143, .28), transparent 42%), radial-gradient(ellipse at 75% 105%, rgba(49, 43, 70, .72), transparent 48%); opacity: .12; filter: blur(8px);" aria-hidden="true"></div>
+    <div id="heroArt" aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[30%]" style="background: linear-gradient(to bottom, transparent 0%, rgba(20, 17, 28, .72) 65%, #14111c 100%);" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-[1160px] px-7 pb-[140px] pt-[80px] text-center max-[720px]:pb-[100px]">
       <p class="[font-family:'JetBrains_Mono',monospace] text-[.74rem] uppercase tracking-[.22em] text-[#d6a24a]">Since 2022 · Open source · MIT</p>
       <h1 class="mt-[30px] [font-family:'Playfair_Display',serif] opacity-90 text-[clamp(3rem,7.6vw,5.4rem)] font-bold leading-[.95] tracking-[-.02em]">HydePHP</h1>
       <p class="mt-[18px] [font-family:'Playfair_Display',serif] text-[clamp(1.6rem,3.6vw,2.6rem)] font-[400] leading-[1.1] tracking-[-.01em] text-[#cfc8e0]">The static site generator for PHP.</p>
-      <div class="mx-auto mt-[38px] flex max-w-[900px] items-center gap-7 max-[720px]:gap-4">
-        <span class="h-px flex-1 bg-[rgba(164,156,186,.3)]" aria-hidden="true"></span>
-        <p class="[font-family:'Playfair_Display',serif] text-[clamp(1rem,2.2vw,1.4rem)] italic leading-[1.3] text-[#8d7bf5]">The power of Laravel meets the simplicity of Markdown.</p>
-        <span class="h-px flex-1 bg-[rgba(164,156,186,.3)]" aria-hidden="true"></span>
+      <div class="motto mx-auto mt-[38px] flex max-w-[900px] items-center gap-7 max-[720px]:gap-4">
+        <span class="h-px flex-1" aria-hidden="true"></span>
+        <p class="[font-family:'Playfair_Display',serif] text-[clamp(1rem,2.2vw,1.4rem)] italic leading-[1.3]">The power of Laravel meets the simplicity of Markdown.</p>
+        <span class="h-px flex-1" aria-hidden="true"></span>
       </div>
       <p class="mx-auto mt-[36px] max-w-[62ch] text-[1.08rem] text-[#a49cba]">Transform your ideas into blazing-fast websites. Combine the power of Laravel's ecosystem with the simplicity of Markdown. Your next project starts here.</p>
       <div class="mt-[44px] flex flex-wrap items-center justify-center gap-6">
@@ -77,7 +79,7 @@ $structuredData = [
   <div class="mx-auto max-w-[1160px] px-7">
     <p class="mb-3.5 text-center [font-family:'JetBrains_Mono',monospace] text-[.75rem] uppercase tracking-[.12em] text-[#a49cba]">DRAG THE SEAM <b class="font-normal text-[#d6a24a]">⟷</b> TO BUILD</p>
     <div class="relative h-[560px] touch-none cursor-col-resize overflow-hidden rounded-2xl border border-[rgba(164,156,186,.16)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.7)] max-[720px]:h-[640px]" id="stage" aria-label="Interactive demo: drag to reveal the built site behind the Markdown source">
-      <div class="absolute inset-0 overflow-hidden text-[#eae6f4]" style="background: radial-gradient(900px 480px at 78% -10%, rgba(141,123,245,.16), transparent 60%), radial-gradient(700px 420px at 95% 100%, rgba(214,162,74,.08), transparent 60%), #1c1827;" aria-hidden="true">
+      <div class="built-page absolute inset-0 overflow-hidden text-[#eae6f4]" style="background: radial-gradient(900px 480px at 78% -10%, rgba(141,123,245,.16), transparent 60%), radial-gradient(700px 420px at 95% 100%, rgba(214,162,74,.08), transparent 60%), #1c1827;" aria-hidden="true">
         <div class="flex items-center gap-[18px] border-b border-[rgba(164,156,186,.16)] py-4 pl-[calc(20%+26px)] pr-[26px] text-[.82rem] text-[#a49cba] max-[720px]:px-[26px]">
           <span class="h-2 w-2 shrink-0 rounded-full bg-[#d6a24a]"></span>
           <span class="[font-family:'Playfair_Display',serif] opacity-90 text-[.95rem] text-white">A Study in Static</span>
@@ -134,7 +136,8 @@ $structuredData = [
       </div>
 
       <div class="absolute bottom-0 top-0 z-[5] w-0.5 bg-[linear-gradient(to_bottom,#d6a24a,#8d7bf5,#d6a24a)] shadow-[0_0_24px_rgba(214,162,74,.45)]" id="seam" style="left: 58%;">
-        <button class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-col-resize items-center justify-center rounded-full border-[1.5px] border-[#d6a24a] bg-[#14111c] shadow-[0_6px_24px_rgba(0,0,0,.55)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#8d7bf5]" id="handle" aria-label="Reveal slider. Use arrow keys to move between the Markdown source and the built site." role="slider" aria-valuemin="20" aria-valuemax="100" aria-valuenow="58">
+        <span class="seam-light" aria-hidden="true"></span>
+        <button class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-col-resize items-center justify-center rounded-full border-[1.5px] border-[#d6a24a] bg-[#14111c] shadow-[0_6px_24px_rgba(0,0,0,.55)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#8d7bf5]" id="handle" aria-label="Reveal slider. Use arrow keys to move between the Markdown source and the built site." role="slider" aria-valuemin="20" aria-valuemax="96" aria-valuenow="58">
           <svg class="block" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M7 4 L3 10 L7 16" stroke="#d6a24a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M13 4 L17 10 L13 16" stroke="#8d7bf5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -293,7 +296,7 @@ $structuredData = [
     </figure>
   </section>
 
-  <section class="border-t border-[rgba(164,156,186,.16)] py-[110px] text-center max-[720px]:py-20" style="background: radial-gradient(600px 300px at 50% 0%, rgba(141,123,245,.14), transparent 70%);">
+  <section id="experiment" class="border-t border-[rgba(164,156,186,.16)] py-[110px] text-center max-[720px]:py-20" style="background: radial-gradient(600px 300px at 50% 0%, rgba(141,123,245,.14), transparent 70%);">
     <div class="reveal mx-auto max-w-[1160px] px-7 opacity-0 translate-y-[14px] transition-all duration-[600ms] ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
       <p class="[font-family:'JetBrains_Mono',monospace] text-[.72rem] uppercase tracking-[.22em] text-[#d6a24a]">Begin the experiment</p>
       <h2 class="mx-auto mt-3.5 max-w-[20ch] [font-family:'Playfair_Display',serif] opacity-90 text-[clamp(1.9rem,3.6vw,2.8rem)] font-[430] leading-[1.12] tracking-[-.01em]">Your next site is one command away.</h2>
@@ -313,6 +316,7 @@ $structuredData = [
 
       const hero = document.getElementById('hero');
       const heroBackground = document.getElementById('heroBackground');
+      const heroArt = document.getElementById('heroArt');
       const heroSmoke = document.getElementById('heroSmoke');
 
       if (!reduced) {
@@ -324,7 +328,9 @@ $structuredData = [
 
           heroBackground.style.transform = 'translate3d(0,' + (progress * 105) + 'px,0) scale(' + (1.06 + progress * .1) + ')';
           heroBackground.style.opacity = 1 - progress * .68;
-          heroBackground.style.filter = 'brightness(' + (1 - progress * .48) + ') blur(' + (progress * 14) + 'px)';
+          heroArt.style.opacity = 1 - progress;
+          heroArt.style.setProperty('--turn', (progress * 24) + 'deg');
+          heroBackground.style.filter = 'saturate(1.35) brightness(' + (1.38 - progress * .86) + ') blur(' + (progress * 14) + 'px)';
           heroSmoke.style.opacity = .12 + progress * .88;
           heroSmoke.style.transform = 'translate3d(0,' + (-progress * 34) + 'px,0) scale(' + (1 + progress * .12) + ')';
           heroFrame = null;
@@ -355,17 +361,16 @@ $structuredData = [
         handle.setAttribute('aria-valuenow', Math.round(pct));
       }
 
+      let introFrame;
       if (reduced) {
         apply(58);
       } else {
         apply(96);
-        let target = 58,
-          cur = 96;
-        requestAnimationFrame(function tick() {
-          cur += (target - cur) * 0.045;
-          apply(cur);
-          if (Math.abs(cur - target) > 0.4) requestAnimationFrame(tick);
-          else apply(target);
+        const start = performance.now();
+        introFrame = requestAnimationFrame(function tick(now) {
+          const progress = Math.max(0, Math.min(1, (now - start) / 1500));
+          apply(58 + 38 * (1 - progress) ** 4);
+          if (progress < 1) introFrame = requestAnimationFrame(tick);
         });
       }
 
@@ -376,6 +381,7 @@ $structuredData = [
         return ((clientX - r.left) / r.width) * 100;
       }
       stage.addEventListener('pointerdown', function(e) {
+        cancelAnimationFrame(introFrame);
         dragging = true;
         stage.setPointerCapture(e.pointerId);
         apply(toPct(e.clientX));
@@ -391,21 +397,20 @@ $structuredData = [
       });
 
       handle.addEventListener('keydown', function(e) {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        cancelAnimationFrame(introFrame);
+        e.preventDefault();
         if (e.key === 'ArrowLeft') {
           apply(pct - 3);
-          e.preventDefault();
         }
         if (e.key === 'ArrowRight') {
           apply(pct + 3);
-          e.preventDefault();
         }
         if (e.key === 'Home') {
           apply(minPct());
-          e.preventDefault();
         }
         if (e.key === 'End') {
           apply(96);
-          e.preventDefault();
         }
       });
 

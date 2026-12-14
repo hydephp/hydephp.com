@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-600 -600 1200 1200" fill="none" stroke="#ecba67">
+  <defs>
+    <g id="quarter">
+      <circle cx="480" r="5" fill="#ecba67"/>
+      <circle cx="480" r="10" opacity=".6"/>
+      <circle cx="480" r="3" transform="rotate(45)" fill="#ecba67"/>
+      <path d="M566 0Q580 -1 581 -15Q582 -1 596 0Q582 1 581 15Q580 1 566 0" fill="#ffe2a5"/>
+    </g>
+  </defs>
+  <circle r="506" opacity=".35"/>
+  <circle r="480"/>
+  <circle r="474" opacity=".7"/>
+  <circle r="469" pathLength="240" stroke-width="8" stroke-dasharray=".1 .9"/>
+  <circle r="464" pathLength="48" stroke-width="18" stroke-dasharray=".026 .974"/>
+  <circle r="451" opacity=".75"/>
+  <circle r="442" opacity=".45"/>
+  <g opacity=".65">
+    <ellipse rx="581" ry="264"/>
+    <ellipse rx="264" ry="581"/>
+  </g>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/>
+  <use href="#quarter" transform="rotate(270)"/>
+</svg>

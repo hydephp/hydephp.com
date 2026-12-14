@@ -1,0 +1,198 @@
+/* Frame the original artwork with the dial from Two Natures. */
+#heroBackground {
+    inset: 0;
+    filter: brightness(1.38) saturate(1.35);
+}
+
+#heroArt,
+#heroArt::before,
+#heroArt::after,
+#experiment::before,
+#experiment::after {
+    position: absolute;
+    pointer-events: none;
+    content: "";
+}
+
+#heroArt {
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 42%, #14111c99 12%, transparent 58%),
+        radial-gradient(ellipse at 35% 20%, #8d7bf52e, transparent 62%);
+}
+
+#heroArt::before,
+#experiment::before {
+    width: clamp(960px, 85vw, 1440px);
+    aspect-ratio: 1;
+    top: 43%;
+    left: 50%;
+    translate: -50% -50%;
+    background: url(celestial-dial.svg) center / contain no-repeat;
+    transform: rotate(calc(-12deg + var(--turn, 0deg)));
+    opacity: .46;
+    mask-image: radial-gradient(transparent 27%, #000 52%);
+}
+
+#heroArt::after,
+#experiment::after {
+    inset: -32px 0;
+    background: url(stardust.svg) center;
+    mask-image: linear-gradient(90deg, black 10%, transparent 40% 60%, black 90%);
+}
+
+#hero h1 {
+    text-shadow: 0 0 45px #b19bff38;
+}
+
+#hero .motto {
+    color: #b19bff;
+}
+
+.motto span {
+    position: relative;
+    background: linear-gradient(90deg, transparent, #ecba6799);
+}
+
+.motto span:last-child {
+    transform: scaleX(-1);
+}
+
+.motto span::after,
+.seam-light::before,
+.seam-light::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ecba67;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.motto span::after {
+    right: -7px;
+    top: -6px;
+}
+
+/* Let the castle emerge as the Markdown gives way to the built page. */
+.built-page {
+    isolation: isolate;
+}
+
+.built-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(stardust.svg) right center, url(hero-background.webp) left center / cover;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(90deg, black, transparent 48%);
+    filter: brightness(1.55) saturate(1.35);
+}
+
+.seam-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.seam-light::before,
+.seam-light::after {
+    left: 50%;
+    top: 18%;
+    translate: -50% -50%;
+    background: #fff1d2;
+}
+
+.seam-light::before {
+    width: 98px;
+    height: 82px;
+    clip-path: none;
+    background:
+        radial-gradient(ellipse 50% 3%, #fff1d2, transparent),
+        radial-gradient(closest-side, #ffc06580, transparent);
+}
+
+#stage:is(:hover, :focus-within) #handle {
+    box-shadow: 0 0 0 5px #14111c, 0 0 0 6px #ecba6799, 0 0 32px #d6a24a88;
+}
+
+#experiment {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#experiment::before,
+#experiment::after {
+    z-index: -1;
+}
+
+#experiment::before {
+    top: 50%;
+    opacity: .23;
+    transform: rotate(12deg);
+}
+
+#experiment::after {
+    opacity: .68;
+}
+
+@media (max-width: 900px) {
+    #heroBackground {
+        object-position: 12% center;
+    }
+
+    #heroArt {
+        background: radial-gradient(ellipse, #14111cee 12%, #21193255 82%);
+    }
+
+    #heroArt::before,
+    #experiment::before {
+        width: clamp(640px, 135vw, 960px);
+        opacity: .32;
+        mask-image: radial-gradient(transparent 35%, #000 55%);
+    }
+
+    .built-page::before {
+        opacity: .38;
+        mask-image: linear-gradient(90deg, black, transparent 64%);
+    }
+
+    #heroArt::after,
+    #experiment::after {
+        background-size: 480px auto;
+        mask-image: linear-gradient(90deg, black, #0002 32% 68%, black);
+    }
+}
+
+@media (max-width: 600px) {
+    #heroArt::before {
+        width: 720px;
+        mask-image: linear-gradient(90deg, black 23%, #0002 38% 62%, black 77%);
+    }
+
+    .seam-light::before {
+        width: 64px;
+        height: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #heroArt::after {
+        animation: drift 9s ease-in-out infinite alternate;
+    }
+
+    .seam-light {
+        animation: glint 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+        from { transform: translateY(14px); opacity: .68; }
+        to { transform: translateY(-18px); }
+    }
+
+    @keyframes glint {
+        to { transform: translateY(61%); }
+    }
+}

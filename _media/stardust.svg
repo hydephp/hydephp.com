@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="486" viewBox="0 0 720 486">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffeac8"/>
+      <stop offset=".14" stop-color="#ffbf61" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffa93c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="18" fill="url(#glow)"/>
+      <path fill="#fff1d2" d="M0 -9Q.6 -.6 8 0Q.6 .6 0 9Q-.6 .6 -8 0Q-.6 -.6 0 -9"/>
+    </g>
+    <g id="dust" fill="#f3bf73">
+      <circle cx="56" cy="111" r="1.2"/>
+      <circle cx="33" cy="43" r=".7"/>
+      <circle cx="194" cy="27" r="1.4"/>
+      <circle cx="187" cy="31" r=".6"/>
+      <circle cx="107" cy="185" r=".95"/>
+      <circle cx="225" cy="161" r=".8"/>
+      <circle cx="356" cy="93" r="1"/>
+      <circle cx="303" cy="114" r=".65"/>
+      <circle cx="258" cy="69" r=".75"/>
+      <circle cx="290" cy="203" r="1.2"/>
+    </g>
+  </defs>
+  <use href="#dust" opacity=".7"/>
+  <use href="#dust" transform="translate(378 205) rotate(12)" opacity=".8"/>
+  <use href="#dust" transform="translate(399 208) scale(1.05 -1)" opacity=".6"/>
+  <use href="#dust" transform="translate(315 462) rotate(188)" opacity=".55"/>
+  <use href="#spark" transform="translate(128 83) scale(.7)"/>
+  <use href="#spark" transform="translate(297 301)"/>
+  <use href="#spark" transform="translate(479 132) scale(.48)"/>
+  <use href="#spark" transform="translate(623 409) scale(.64)"/>
+  <use href="#spark" transform="translate(65 398) scale(.36)"/>
+  <use href="#spark" transform="translate(569 271) scale(.33)"/>
+</svg>
